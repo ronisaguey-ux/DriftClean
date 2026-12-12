@@ -41,7 +41,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     },
     "telegram": {
         "enabled": True,
-        "send_script": "/home/roni/Roni_workspace/oculus/scripts/telegram-monitor/bin/send-telegram.sh",
+        "send_script": "/home/roni/Roni_workspace/security/oculus/scripts/telegram-monitor/bin/send-telegram.sh",
         "env_file": str(Path.home() / ".config" / "oculus" / "orchestrator.env"),
     },
 }
