@@ -34,7 +34,7 @@ add_env_to_file() {
             cat << 'EOF' >> "$target_file"
 
 # >>> DRIFT_CLEAN_HOOKS >>>
-export DRIFT_CLEAN_HOME="/home/roni/Roni_workspace/likely-junk/research/cache/LLM-Drift-Detector"
+export DRIFT_CLEAN_HOME="${DRIFT_CLEAN_HOME:-$PROJECT_ROOT}"
 export PATH="$HOME/.local/bin:$PATH"
 if [ -f "$DRIFT_CLEAN_HOME/src/drift_clean/auto_inject.js" ]; then
     case "${NODE_OPTIONS:-}" in

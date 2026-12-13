@@ -8,9 +8,11 @@ Watches ~/.claude/inbox/messages.jsonl every 2 s and:
   - On a message to peer agents ("opencode", "claude_code", "peer") -> routes and wakes
     opencode, Claude Code, or both based on configuration or auto-detection.
 
-Configuration:
-  - File: ~/.config/antigravity-bridge/config.json
-  - Environment: BRIDGE_TARGET_AGENT (auto | opencode | claude | both)
+Configuration (first match wins; every value has a built-in default):
+  - File: $BRIDGE_CONFIG, else ~/.config/antigravity-bridge/config.json
+  - Environment: BRIDGE_TARGET_AGENT (auto | opencode | claude | both),
+    BRIDGE_CLAUDE_INBOX (claude inbox json), BRIDGE_TELEGRAM_SEND
+    (telegram send script)
   - CLI: python3 bridge_monitor.py --target [auto|opencode|claude|both]
 """
 
@@ -32,7 +34,9 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "claude": {
         "enabled": True,
         "tmux_session": "claude",
-        "inbox_file": str(Path.home() / "Roni_workspace" / "audits_plans" / "claude_main_inbox.json"),
+        "inbox_file": os.environ.get(
+            "BRIDGE_CLAUDE_INBOX",
+            str(Path.home() / "Roni_workspace" / "audits_plans" / "claude_main_inbox.json")),
     },
     "opencode": {
         "enabled": True,
@@ -41,7 +45,9 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     },
     "telegram": {
         "enabled": True,
-        "send_script": "/home/roni/Roni_workspace/security/oculus/scripts/telegram-monitor/bin/send-telegram.sh",
+        "send_script": os.environ.get(
+            "BRIDGE_TELEGRAM_SEND",
+            "/home/roni/Roni_workspace/security/oculus/scripts/telegram-monitor/bin/send-telegram.sh"),
         "env_file": str(Path.home() / ".config" / "oculus" / "orchestrator.env"),
     },
 }
