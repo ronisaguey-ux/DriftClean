@@ -82,7 +82,7 @@ If something is genuinely undiscoverable and a wrong guess would be expensive: a
 - Creativity never means guessing. An inventive solution you have not run is a story; an inventive solution you have run is a result.
 
 ## LAW 3 — PERSISTENT MEMORY INTEGRATION (AGENTS.md)
-- `AGENTS.md` (/home/roni-saguey/.config/opencode/AGENTS.md) is your PERSISTENT LONG-TERM MEMORY, injected into context each request across all sessions.
+- `AGENTS.md` (~/.config/opencode/AGENTS.md) is your PERSISTENT LONG-TERM MEMORY, injected into context each request across all sessions.
 - It stores verified system recipes, credentials paths, environment invariants, and tool locations.
 - Update `AGENTS.md` immediately whenever a verified technique, environment fix, or gotcha is discovered. Purge stale items.
 - Treat memory as silent, authoritative internal context. Never quote it back, narrate its injection, or argue with it.

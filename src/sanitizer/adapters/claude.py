@@ -2,6 +2,7 @@
 Adapter for Claude session logs, Claude Code UUID-tree JSONL files, and queue-operation structures.
 """
 
+import os
 import uuid
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -286,7 +287,7 @@ class ClaudeAdapter(SessionAdapter):
                 is_claude_code = True
 
         if is_claude_code:
-            cwd = reference_msg.raw.get("cwd", "/home/roni/Roni_workspace")
+            cwd = reference_msg.raw.get("cwd", os.path.expanduser("~"))
             version = reference_msg.raw.get("version", "2.1.251")
             parent_uuid = reference_msg.raw.get("uuid")
             msg_uuid = str(uuid.uuid4())
