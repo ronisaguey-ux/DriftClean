@@ -50,6 +50,19 @@ for await (const chunk of intercept(source, { adapter: 'openai', onDrift })) {
 
 Full runnable example: `examples/wrap-any-llm.js` (env-driven: `LLM_URL`, `LLM_KEY`, `LLM_ADAPTER`, `TASK_HINT`, `JUDGE_URL`, `JUDGE_MODEL`).
 
+The judge itself is env-driven too, so nothing about it is hardcoded:
+`JUDGE_URL`, `JUDGE_MODEL`, `JUDGE_API_KEY`, `JUDGE_TIMEOUT_MS`,
+`JUDGE_MAX_TOKENS` (reply cap, default 200), `JUDGE_EXCERPT_CHARS` (thinking
+text passed to the judge, default 12000) and `JUDGE_TASK_CHARS` (task hint,
+default 1500). Core tool settings live in
+`$DRIFT_CLEAN_CONFIG` or `~/.config/drift-clean/config.json` — see
+`config.example.json` for every key.
+
+The optional agent bridge (`scripts/bridge_monitor.py`) reads
+`$BRIDGE_CONFIG` or `~/.config/antigravity-bridge/config.json`, with
+`BRIDGE_TARGET_AGENT`, `BRIDGE_CLAUDE_INBOX` and `BRIDGE_TELEGRAM_SEND` as
+environment overrides.
+
 ## Adapters — plug any provider in
 
 | adapter    | thinking-token source                                   | works with                              |

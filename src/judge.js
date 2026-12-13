@@ -12,6 +12,9 @@
 const DEFAULT_JUDGE_URL = process.env.JUDGE_URL || 'http://127.0.0.1:8080/v1/messages';
 const DEFAULT_JUDGE_MODEL = process.env.JUDGE_MODEL || 'omniroute';
 const DEFAULT_TIMEOUT_MS = Number(process.env.JUDGE_TIMEOUT_MS || 90000);
+const DEFAULT_MAX_TOKENS = Number(process.env.JUDGE_MAX_TOKENS || 200);
+const DEFAULT_EXCERPT_CHARS = Number(process.env.JUDGE_EXCERPT_CHARS || 12000);
+const DEFAULT_TASK_CHARS = Number(process.env.JUDGE_TASK_CHARS || 1500);
 
 const JUDGE_SYSTEM = [
   'You are the DRIFT MONITOR for an LLM work session. Your ONLY job:',
@@ -67,8 +70,8 @@ async function judgeDrift(thinkText, options = {}) {
     timeoutMs = DEFAULT_TIMEOUT_MS,
   } = options;
 
-  const excerpt = String(thinkText || '').slice(0, 12000);
-  const task = String(taskHint || '').slice(0, 1500);
+  const excerpt = String(thinkText || '').slice(0, DEFAULT_EXCERPT_CHARS);
+  const task = String(taskHint || '').slice(0, DEFAULT_TASK_CHARS);
   const prompt =
     'THE CURRENT TASK:\n' + (task || '(not shown)') +
     '\n\nTHE MODEL\'S THINKING TEXT (private reasoning):\n' + (excerpt || '(empty)') +
@@ -79,9 +82,9 @@ async function judgeDrift(thinkText, options = {}) {
   if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
 
   if (isAnthropicStyle(url)) {
-    body = { model, max_tokens: 200, stream: false, system: JUDGE_SYSTEM, messages: [{ role: 'user', content: prompt }] };
+    body = { model, max_tokens: DEFAULT_MAX_TOKENS, stream: false, system: JUDGE_SYSTEM, messages: [{ role: 'user', content: prompt }] };
   } else {
-    body = { model, max_tokens: 200, stream: false, messages: [{ role: 'system', content: JUDGE_SYSTEM }, { role: 'user', content: prompt }] };
+    body = { model, max_tokens: DEFAULT_MAX_TOKENS, stream: false, messages: [{ role: 'system', content: JUDGE_SYSTEM }, { role: 'user', content: prompt }] };
   }
 
   const ctrl = new AbortController();
